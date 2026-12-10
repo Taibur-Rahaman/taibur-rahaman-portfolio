@@ -70,11 +70,11 @@
   if(typeTarget){
     const phrases=['I build full-stack solutions that solve real-world problems.','I build AI products that turn ideas into usable systems.','I build WordPress, SaaS and automation products that ship.','I build practical technology for real people and businesses.'];
     const highlight=text=>text.replace('real-world','<b>real-world</b>');
-    if(!reduced){let phraseIndex=0,charIndex=0,deleting=false;const tick=()=>{const phrase=phrases[phraseIndex];charIndex+=deleting?-1:1;const visible=phrase.slice(0,Math.max(0,charIndex));typeTarget.innerHTML=highlight(visible)+'<span class="typewriter-caret"></span>';let delay=deleting?35:52;if(!deleting&&charIndex>=phrase.length){delay=1800;deleting=true}else if(deleting&&charIndex<=0){deleting=false;phraseIndex=(phraseIndex+1)%phrases.length;delay=450}setTimeout(tick,delay)};setTimeout(tick,650);}
+    if(!reduced){let phraseIndex=0,charIndex=0,deleting=false;const tick=()=>{const phrase=phrases[phraseIndex];charIndex+=deleting?-1:1;const visible=phrase.slice(0,Math.max(0,charIndex));typeTarget.innerHTML=highlight(visible)+'<span class="typewriter-caret"></span>';let delay=deleting?35:52;if(!deleting&&charIndex>=phrase.length){delay=1800;deleting=true}else if(deleting&&charIndex<=0){deleting=false;phraseIndex=(phraseIndex+1)%phrases.length;delay=450}setTimeout(tick,delay)};setTimeout(tick,300);}
   }
 
   const loader=document.getElementById('loader');let loaderFinished=false;const finishLoader=()=>{if(!loader||loaderFinished)return;loaderFinished=true;loader.classList.add('hide');document.body.classList.remove('loading');setTimeout(()=>loader.remove(),reduced?0:700);};
-  const revealSplash=()=>setTimeout(finishLoader,reduced?80:250);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',revealSplash,{once:true});else revealSplash();setTimeout(finishLoader,reduced?1000:1500);
+  const revealSplash=()=>setTimeout(finishLoader,reduced||!finePointer?80:250);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',revealSplash,{once:true});else revealSplash();setTimeout(finishLoader,reduced?1000:1200);
 
   const reveals=document.querySelectorAll('.reveal');
   if(reduced||!finePointer||!('IntersectionObserver'in window))reveals.forEach(el=>el.classList.add('in'));else{const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');io.unobserve(entry.target);}}),{threshold:.05,rootMargin:'0px 0px 12% 0px'});reveals.forEach((el,i)=>{el.style.transitionDelay=`${Math.min(i%5,4)*40}ms`;io.observe(el);});}
