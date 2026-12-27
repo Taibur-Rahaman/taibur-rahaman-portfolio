@@ -18,3 +18,30 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.reveal{opacity:1;transform:none}.cursor-orb{display:none}}
 @media(max-width:760px){.noise,.ambient{display:none}.header{backdrop-filter:none;background:rgba(5,9,13,.96)}.menu{backdrop-filter:none}.identity-card{backdrop-filter:none}.sound-toggle{backdrop-filter:none}.grid-bg{display:none}.cursor-orb{display:none}}
 @media(pointer:coarse){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.loader{display:none}}
+
+/* Business-owner headline (index hero) + business portfolio page */
+.business-headline{display:grid;gap:5px;max-width:670px;margin:0 0 28px;padding:18px 22px;border:1px solid rgba(53,231,193,.35);border-radius:14px;background:linear-gradient(135deg,rgba(53,231,193,.09),rgba(88,217,255,.04));transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.business-headline:hover{transform:translateY(-3px);border-color:rgba(53,231,193,.65);box-shadow:0 16px 40px rgba(53,231,193,.12)}
+.bh-eyebrow{font:600 10px/1 "Space Grotesk";letter-spacing:.26em;color:var(--gold)}
+.bh-text{font:600 clamp(1.25rem,2.6vw,1.6rem)/1.25 "Space Grotesk";letter-spacing:-.02em;color:var(--text)}
+.bh-text b{color:var(--cyan);font-weight:600}
+.bh-cta{font:600 13px/1 "Space Grotesk";letter-spacing:.04em;color:var(--cyan)}
+.biz-title{font:700 clamp(2.7rem,5.6vw,4.7rem)/1.04 "Space Grotesk";letter-spacing:-.045em;margin:28px 0 22px}
+.biz-title strong{background:linear-gradient(100deg,var(--cyan),#7ee787 47%,var(--gold));background-size:220% 100%;background-clip:text;color:transparent;animation:titleSheen 9s ease-in-out infinite alternate}
+.biz-sub{max-width:640px;color:var(--muted);font-size:17px;line-height:1.75;margin:0 0 8px}
+.case-grid{display:grid;gap:22px}
+.case-card{padding:32px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:linear-gradient(145deg,#0a1419,#080f14);transition:border-color .3s,box-shadow .3s;content-visibility:auto;contain-intrinsic-size:auto 320px}
+.case-card:hover{border-color:rgba(53,231,193,.3);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.case-head{display:flex;align-items:baseline;gap:18px;margin-bottom:24px}
+.case-index{font:700 15px/1 "Space Grotesk";color:var(--cyan)}
+.case-head h3{font:600 clamp(1.5rem,3vw,2rem)/1.15 "Space Grotesk";letter-spacing:-.03em;margin:0}
+.case-type{font:500 10px/1 "Space Grotesk";letter-spacing:.18em;color:#71828a}
+.case-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}
+.case-col h4{font:600 11px/1 "Space Grotesk";letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.case-col p{color:#c3d2d8;font-size:15px;line-height:1.75;margin:0}
+.case-result{border-left:2px solid var(--cyan);padding-left:20px;background:linear-gradient(90deg,rgba(53,231,193,.06),transparent)}
+.case-result h4{color:var(--cyan)}
+.case-result b{color:var(--cyan)}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:1050px){.case-cols{grid-template-columns:1fr;gap:20px}.case-result{padding:16px 18px;border-left:0;border-top:2px solid var(--cyan)}}
+@media(max-width:760px){.business-headline{padding:16px 18px;margin-bottom:24px}.biz-title{font-size:clamp(2.4rem,11vw,3.4rem)}.biz-sub{font-size:15px}.case-card{padding:24px 20px}.process-grid{grid-template-columns:1fr}}
